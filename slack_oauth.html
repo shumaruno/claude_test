@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Slack OAuth Callback</title>
+  </head>
+  <body>
+    <h1>Slack OAuth Callback</h1>
+    <p>このページはSlack OAuth認可後にリダイレクトされ、codeを表示します。</p>
+    <div id="result"></div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const error = params.get("error");
+
+      if (error) {
+        document.getElementById("result").innerHTML =
+          "<strong>エラー:</strong> " + error;
+      } else if (code) {
+        document.getElementById("result").innerHTML =
+          "<strong>認可コード:</strong> " +
+          code +
+          "<br>このコードを使ってSlack APIの oauth.v2.access を呼び出してください。";
+      } else {
+        document.getElementById("result").innerHTML =
+          "codeパラメータが見つかりません。Slack認可フローからアクセスしてください。";
+      }
+    </script>
+  </body>
+</html>
